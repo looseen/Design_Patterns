@@ -1,0 +1,75 @@
+
+#include <iostream>
+using namespace std;
+
+class Light {
+public:
+    void turnOn() {
+        cout << "Light is ON" << endl;
+    }
+
+    void turnOff() {
+        cout << "Light is OFF" << endl;
+    }
+};
+
+class Command {
+public:
+    virtual void execute() = 0;
+    virtual ~Command() = default;
+};
+
+class TurnOnCommand : public Command {
+private:
+    Light* light;
+
+public:
+    TurnOnCommand(Light* l) : light(l) {}
+
+    void execute() override {
+        light->turnOn();
+    }
+};
+
+class TurnOffCommand : public Command {
+private:
+    Light* light;
+
+public:
+    TurnOffCommand(Light* l) : light(l) {}
+
+    void execute() override {
+        light->turnOff();
+    }
+};
+
+class RemoteControl {
+private:
+    Command* command;
+
+public:
+    void setCommand(Command* c) {
+        command = c;
+    }
+
+    void pressButton() {
+        command->execute();
+    }
+};
+
+int main() {
+    Light light;
+
+    TurnOnCommand on(&light);
+    TurnOffCommand off(&light);
+
+    RemoteControl remote;
+
+    remote.setCommand(&on);
+    remote.pressButton();
+
+    remote.setCommand(&off);
+    remote.pressButton();
+
+    return 0;
+}

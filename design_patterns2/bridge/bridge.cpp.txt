@@ -1,0 +1,64 @@
+
+#include <iostream>
+using namespace std;
+
+class Device {
+public:
+    virtual void turnOn() = 0;
+    virtual void turnOff() = 0;
+    virtual ~Device() = default;
+};
+
+class TV : public Device {
+public:
+    void turnOn() override {
+        cout << "TV is turned on" << endl;
+    }
+
+    void turnOff() override {
+        cout << "TV is turned off" << endl;
+    }
+};
+
+class Radio : public Device {
+public:
+    void turnOn() override {
+        cout << "Radio is turned on" << endl;
+    }
+
+    void turnOff() override {
+        cout << "Radio is turned off" << endl;
+    }
+};
+
+class RemoteControl {
+protected:
+    Device* device;
+
+public:
+    RemoteControl(Device* d) : device(d) {}
+
+    void turnOn() {
+        device->turnOn();
+    }
+
+    void turnOff() {
+        device->turnOff();
+    }
+};
+
+int main() {
+    TV tv;
+    Radio radio;
+
+    RemoteControl remote1(&tv);
+    RemoteControl remote2(&radio);
+
+    remote1.turnOn();
+    remote2.turnOn();
+
+    remote1.turnOff();
+    remote2.turnOff();
+
+    return 0;
+}
