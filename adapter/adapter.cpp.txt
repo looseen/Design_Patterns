@@ -1,0 +1,34 @@
+
+#include <iostream>
+using namespace std;
+
+class EuropeanSocket {
+public:
+    void providePower() {
+        cout << "European socket provides power" << endl;
+    }
+};
+
+class AmericanDevice {
+public:
+    virtual void charge() = 0;
+    virtual ~AmericanDevice() = default;
+};
+
+class SocketAdapter : public AmericanDevice {
+private:
+    EuropeanSocket socket;
+
+public:
+    void charge() override {
+        socket.providePower();
+        cout << "Adapter converts power for American device" << endl;
+    }
+};
+
+int main() {
+    SocketAdapter adapter;
+    adapter.charge();
+
+    return 0;
+}
